@@ -1,16 +1,43 @@
-# React + Vite
+# Personal Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + Vite personal website, deployed to GitHub Pages.
 
-Currently, two official plugins are available:
+**Live site:** https://shen13717953941-glitch.github.io
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Local development
 
-## React Compiler
+```bash
+npm install
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Open http://localhost:5173
 
-## Expanding the ESLint configuration
+## Deploy to GitHub Pages
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+This project builds into the `docs/` folder for GitHub Pages branch deployment.
+
+```bash
+npm run build:pages
+git add docs
+git commit -m "Update GitHub Pages build"
+git push origin main
+```
+
+### GitHub Pages settings
+
+In the repository **Settings → Pages**:
+
+| Setting | Value |
+|---------|-------|
+| Source | Deploy from a branch |
+| Branch | `main` |
+| Folder | `/docs` |
+
+Changes may take up to 10 minutes to go live.
+
+### Notes
+
+- User site repo name must be `username.github.io` — this repo serves at the domain root (`/`).
+- `docs/404.html` is a copy of `index.html` so React Router works on direct URL access.
+- `docs/.nojekyll` disables Jekyll processing for Vite-built assets.
