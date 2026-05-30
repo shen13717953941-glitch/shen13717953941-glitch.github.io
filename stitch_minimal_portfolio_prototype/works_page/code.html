@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Metropolis:wght@700;800&amp;family=Hanken+Grotesk:wght@400;600&amp;family=Geist&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            background-color: #161219;
+            color: #e9dfeb;
+            -webkit-font-smoothing: antialiased;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#d6a9ff",
+                        "on-secondary": "#490080",
+                        "on-error-container": "#ffdad6",
+                        "error": "#ffb4ab",
+                        "on-primary-container": "#d7a8ff",
+                        "outline": "#988d9e",
+                        "on-tertiary": "#482900",
+                        "secondary-container": "#6f00be",
+                        "on-primary-fixed": "#2d0050",
+                        "tertiary": "#faba72",
+                        "on-tertiary-container": "#eeaf68",
+                        "error-container": "#93000a",
+                        "primary-fixed-dim": "#dfb7ff",
+                        "tertiary-container": "#6d4100",
+                        "surface-variant": "#38333c",
+                        "surface-container-high": "#2d2831",
+                        "surface": "#161219",
+                        "on-primary": "#4a007f",
+                        "tertiary-fixed-dim": "#faba72",
+                        "on-surface-variant": "#cfc2d4",
+                        "on-error": "#690005",
+                        "tertiary-fixed": "#ffddbb",
+                        "surface-tint": "#dfb7ff",
+                        "secondary": "#ddb7ff",
+                        "inverse-primary": "#803abd",
+                        "surface-dim": "#161219",
+                        "primary-fixed": "#f1dbff",
+                        "primary": "#dfb7ff",
+                        "primary-container": "#6b21a8",
+                        "on-secondary-fixed": "#2c0051",
+                        "inverse-surface": "#e9dfeb",
+                        "surface-container-lowest": "#110c14",
+                        "on-primary-fixed-variant": "#661aa3",
+                        "on-tertiary-fixed": "#2b1700",
+                        "surface-container-low": "#1f1a22",
+                        "secondary-fixed": "#f0dbff",
+                        "on-secondary-fixed-variant": "#6900b3",
+                        "on-tertiary-fixed-variant": "#673d00",
+                        "inverse-on-surface": "#342e37",
+                        "secondary-fixed-dim": "#ddb7ff",
+                        "on-surface": "#e9dfeb",
+                        "outline-variant": "#4c4452",
+                        "surface-container": "#231e26",
+                        "surface-bright": "#3d3740",
+                        "on-background": "#e9dfeb",
+                        "background": "#161219",
+                        "surface-container-highest": "#38333c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "xs": "4px",
+                        "max-width": "1200px",
+                        "md": "16px",
+                        "margin": "40px",
+                        "xxl": "128px",
+                        "xl": "64px",
+                        "lg": "32px",
+                        "unit": "4px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "mono-ui": ["Geist"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "headline-lg": ["Metropolis"],
+                        "headline-md": ["Metropolis"],
+                        "label-caps": ["Hanken Grotesk"],
+                        "display": ["Metropolis"],
+                        "body-md": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "mono-ui": ["13px", {"lineHeight": "1.0", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.7", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "headline-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.15em", "fontWeight": "600"}],
+                        "display": ["80px", {"lineHeight": "1.0", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                        "body-md": ["16px", {"lineHeight": "1.7", "letterSpacing": "0em", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- TopNavBar -->
+<nav class="fixed top-0 left-0 w-full bg-surface dark:bg-surface border-b border-outline-variant z-50">
+<div class="flex justify-between items-center px-margin py-md w-full max-w-max-width mx-auto">
+<span class="font-headline-md text-headline-md font-bold text-on-surface uppercase tracking-tight">PORTFOLIO</span>
+<div class="flex gap-lg">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200 uppercase tracking-widest" href="#">Home</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200 uppercase tracking-widest" href="#">About</a>
+<a class="font-body-md text-body-md text-tertiary font-bold transition-colors duration-200 uppercase tracking-widest border-b-2 border-primary" href="#">Works</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200 uppercase tracking-widest" href="#">Contact</a>
+</div>
+</div>
+</nav>
+<main class="pt-xxl min-h-screen">
+<!-- Full-width Heading -->
+<header class="w-full border-b border-outline-variant px-margin py-xl reveal">
+<div class="max-w-max-width mx-auto">
+<h1 class="font-display text-display uppercase text-on-surface leading-none">Selected<br/>Works</h1>
+<p class="mt-md font-body-lg text-body-lg text-on-surface-variant max-w-2xl">A curated selection of technical challenges and architectural explorations, emphasizing clean execution and uncompromising logic.</p>
+</div>
+</header>
+<!-- Project List Layout -->
+<section class="w-full">
+<!-- Project Row 01 -->
+<div class="group relative w-full border-b border-outline-variant bg-surface hover:bg-surface-container transition-colors duration-300 reveal">
+<a class="block max-w-max-width mx-auto px-margin py-xl flex flex-col md:flex-row items-baseline gap-lg" href="#">
+<span class="font-mono-ui text-mono-ui text-outline-variant min-w-[40px]">01</span>
+<div class="flex-grow">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-xs group-hover:text-primary transition-colors duration-300">CRYPTIC CORE</h2>
+<div class="flex flex-col md:flex-row md:items-center gap-md">
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">Autonomous consensus engine for high-frequency distributed ledgers.</p>
+<div class="flex gap-xs">
+<span class="bg-surface-container-highest px-xs py-[2px] font-label-caps text-label-caps text-on-surface-variant">RUST</span>
+<span class="bg-surface-container-highest px-xs py-[2px] font-label-caps text-label-caps text-on-surface-variant">WEBSOCKETS</span>
+</div>
+</div>
+</div>
+<div class="md:ml-auto">
+<span class="material-symbols-outlined text-primary text-4xl group-hover:translate-x-2 transition-transform duration-300">arrow_forward</span>
+</div>
+</a>
+</div>
+<!-- Project Row 02 -->
+<div class="group relative w-full border-b border-outline-variant bg-surface hover:bg-surface-container transition-colors duration-300 reveal" style="transition-delay: 100ms;">
+<a class="block max-w-max-width mx-auto px-margin py-xl flex flex-col md:flex-row items-baseline gap-lg" href="#">
+<span class="font-mono-ui text-mono-ui text-outline-variant min-w-[40px]">02</span>
+<div class="flex-grow">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-xs group-hover:text-primary transition-colors duration-300">NEURAL LENS</h2>
+<div class="flex flex-col md:flex-row md:items-center gap-md">
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">Computer vision framework for industrial robotics and quality control.</p>
+<div class="flex gap-xs">
+<span class="bg-surface-container-highest px-xs py-[2px] font-label-caps text-label-caps text-on-surface-variant">PYTHON</span>
+<span class="bg-surface-container-highest px-xs py-[2px] font-label-caps text-label-caps text-on-surface-variant">OPENCV</span>
+</div>
+</div>
+</div>
+<div class="md:ml-auto">
+<span class="material-symbols-outlined text-primary text-4xl group-hover:translate-x-2 transition-transform duration-300">arrow_forward</span>
+</div>
+</a>
+</div>
+<!-- Project Row 03 -->
+<div class="group relative w-full border-b border-outline-variant bg-surface hover:bg-surface-container transition-colors duration-300 reveal" style="transition-delay: 200ms;">
+<a class="block max-w-max-width mx-auto px-margin py-xl flex flex-col md:flex-row items-baseline gap-lg" href="#">
+<span class="font-mono-ui text-mono-ui text-outline-variant min-w-[40px]">03</span>
+<div class="flex-grow">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-xs group-hover:text-primary transition-colors duration-300">SYNAPSE UI</h2>
+<div class="flex flex-col md:flex-row md:items-center gap-md">
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">A headless design system component library built for scale and accessibility.</p>
+<div class="flex gap-xs">
+<span class="bg-surface-container-highest px-xs py-[2px] font-label-caps text-label-caps text-on-surface-variant">REACT</span>
+<span class="bg-surface-container-highest px-xs py-[2px] font-label-caps text-label-caps text-on-surface-variant">TYPESCRIPT</span>
+</div>
+</div>
+</div>
+<div class="md:ml-auto">
+<span class="material-symbols-outlined text-primary text-4xl group-hover:translate-x-2 transition-transform duration-300">arrow_forward</span>
+</div>
+</a>
+</div>
+<!-- Project Row 04 -->
+<div class="group relative w-full border-b border-outline-variant bg-surface hover:bg-surface-container transition-colors duration-300 reveal" style="transition-delay: 300ms;">
+<a class="block max-w-max-width mx-auto px-margin py-xl flex flex-col md:flex-row items-baseline gap-lg" href="#">
+<span class="font-mono-ui text-mono-ui text-outline-variant min-w-[40px]">04</span>
+<div class="flex-grow">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-xs group-hover:text-primary transition-colors duration-300">VOID SPACE</h2>
+<div class="flex flex-col md:flex-row md:items-center gap-md">
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">Experimental 3D procedural landscape generator using Perlin noise.</p>
+<div class="flex gap-xs">
+<span class="bg-surface-container-highest px-xs py-[2px] font-label-caps text-label-caps text-on-surface-variant">THREE.JS</span>
+<span class="bg-surface-container-highest px-xs py-[2px] font-label-caps text-label-caps text-on-surface-variant">GLSL</span>
+</div>
+</div>
+</div>
+<div class="md:ml-auto">
+<span class="material-symbols-outlined text-primary text-4xl group-hover:translate-x-2 transition-transform duration-300">arrow_forward</span>
+</div>
+</a>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="w-full px-margin py-xxl reveal">
+<div class="max-w-max-width mx-auto border-t border-outline-variant pt-xl flex flex-col md:flex-row justify-between items-start gap-lg">
+<div>
+<p class="font-label-caps text-label-caps text-tertiary uppercase tracking-[0.2em] mb-md">Inquiries</p>
+<h3 class="font-headline-lg text-headline-lg text-on-surface">Let's build the next layer.</h3>
+</div>
+<div class="flex flex-col gap-sm">
+<a class="font-headline-md text-headline-md text-on-surface border-b-2 border-on-surface inline-block" href="mailto:hello@portfolio.com">hello@portfolio.com</a>
+<p class="font-body-md text-body-md text-on-surface-variant">Availability: Starting Q4 2024</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-surface dark:bg-surface border-t border-outline-variant">
+<div class="flex justify-between items-center px-margin py-lg w-full max-w-max-width mx-auto">
+<span class="font-label-caps text-label-caps text-on-surface-variant">© 2024 PORTFOLIO. ALL RIGHTS RESERVED.</span>
+<div class="flex gap-lg">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-tertiary transition-colors uppercase tracking-widest" href="#">GITHUB</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-tertiary transition-colors uppercase tracking-widest" href="#">WECHAT</a>
+</div>
+</div>
+</footer>
+<script>
+        // Reveal animation on scroll
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Optional: Atmospheric background effect
+        const bg = document.body;
+        bg.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            // Subtle tonal shift based on mouse position
+            // No drastic changes, just a tiny "air" movement
+            const surfaceColor = '#161219';
+            const highlightColor = '#1f1a22';
+        });
+    </script>
+</body></html>

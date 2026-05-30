@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Metropolis:wght@700;800&amp;family=Hanken+Grotesk:wght@400;600&amp;family=Geist:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #161219;
+            color: #e9dfeb;
+            overflow-x: hidden;
+        }
+        .fade-in-reveal {
+            animation: reveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        @keyframes reveal {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+        
+        .geometric-bg {
+            background: linear-gradient(135deg, #161219 0%, #231e26 50%, #6b21a8 100%);
+            clip-path: polygon(100% 0, 0 0, 100% 100%);
+        }
+
+        /* Border Rule for separation */
+        .border-separator {
+            border-color: #1F1F1F;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-container": "#d6a9ff",
+                      "on-secondary": "#490080",
+                      "on-error-container": "#ffdad6",
+                      "error": "#ffb4ab",
+                      "on-primary-container": "#d7a8ff",
+                      "outline": "#988d9e",
+                      "on-tertiary": "#482900",
+                      "secondary-container": "#6f00be",
+                      "on-primary-fixed": "#2d0050",
+                      "tertiary": "#faba72",
+                      "on-tertiary-container": "#eeaf68",
+                      "error-container": "#93000a",
+                      "primary-fixed-dim": "#dfb7ff",
+                      "tertiary-container": "#6d4100",
+                      "surface-variant": "#38333c",
+                      "surface-container-high": "#2d2831",
+                      "surface": "#161219",
+                      "on-primary": "#4a007f",
+                      "tertiary-fixed-dim": "#faba72",
+                      "on-surface-variant": "#cfc2d4",
+                      "on-error": "#690005",
+                      "tertiary-fixed": "#ffddbb",
+                      "surface-tint": "#dfb7ff",
+                      "secondary": "#ddb7ff",
+                      "inverse-primary": "#803abd",
+                      "surface-dim": "#161219",
+                      "primary-fixed": "#f1dbff",
+                      "primary": "#dfb7ff",
+                      "primary-container": "#6b21a8",
+                      "on-secondary-fixed": "#2c0051",
+                      "inverse-surface": "#e9dfeb",
+                      "surface-container-lowest": "#110c14",
+                      "on-primary-fixed-variant": "#661aa3",
+                      "on-tertiary-fixed": "#2b1700",
+                      "surface-container-low": "#1f1a22",
+                      "secondary-fixed": "#f0dbff",
+                      "on-secondary-fixed-variant": "#6900b3",
+                      "on-tertiary-fixed-variant": "#673d00",
+                      "inverse-on-surface": "#342e37",
+                      "secondary-fixed-dim": "#ddb7ff",
+                      "on-surface": "#e9dfeb",
+                      "outline-variant": "#4c4452",
+                      "surface-container": "#231e26",
+                      "surface-bright": "#3d3740",
+                      "on-background": "#e9dfeb",
+                      "background": "#161219",
+                      "surface-container-highest": "#38333c"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0px",
+                      "lg": "0px",
+                      "xl": "0px",
+                      "full": "0px"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "xs": "4px",
+                      "max-width": "1200px",
+                      "md": "16px",
+                      "margin": "40px",
+                      "xxl": "128px",
+                      "xl": "64px",
+                      "lg": "32px",
+                      "unit": "4px",
+                      "sm": "8px"
+              },
+              "fontFamily": {
+                      "mono-ui": ["Geist"],
+                      "body-lg": ["Hanken Grotesk"],
+                      "headline-lg-mobile": ["Metropolis"],
+                      "headline-lg": ["Metropolis"],
+                      "headline-md": ["Metropolis"],
+                      "label-caps": ["Hanken Grotesk"],
+                      "display": ["Metropolis"],
+                      "body-md": ["Hanken Grotesk"]
+              },
+              "fontSize": {
+                      "mono-ui": ["13px", {"lineHeight": "1.0", "letterSpacing": "0em", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "1.7", "letterSpacing": "0em", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["32px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-md": ["24px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.15em", "fontWeight": "600"}],
+                      "display": ["80px", {"lineHeight": "1.0", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                      "body-md": ["16px", {"lineHeight": "1.7", "letterSpacing": "0em", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background selection:bg-primary selection:text-on-primary">
+<!-- TopNavBar Section -->
+<header class="fixed top-0 left-0 w-full z-50 bg-surface dark:bg-surface border-b border-outline-variant dark:border-outline-variant">
+<nav class="flex justify-between items-center px-margin py-md w-full max-w-max-width mx-auto">
+<div class="font-headline-md text-headline-md font-bold text-on-surface dark:text-on-surface">PORTFOLIO</div>
+<div class="hidden md:flex items-center gap-lg">
+<a class="text-tertiary dark:text-tertiary font-bold font-body-md text-body-md hover:text-primary transition-colors duration-200" href="#">Home</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors duration-200" href="#">About</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors duration-200" href="#">Works</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors duration-200" href="#">Contact</a>
+</div>
+<div class="md:hidden">
+<span class="material-symbols-outlined text-on-surface">menu</span>
+</div>
+</nav>
+</header>
+<!-- Main Content Canvas -->
+<main class="relative h-screen w-full flex flex-col justify-center items-start px-margin max-w-max-width mx-auto overflow-hidden">
+<!-- Abstract Geometric Graphic (Background Element) -->
+<div class="absolute right-0 top-0 h-full w-full md:w-2/3 -z-10 opacity-40 md:opacity-100">
+<div class="w-full h-full geometric-bg"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent"></div>
+</div>
+<!-- Hero Content Section -->
+<section class="max-w-3xl space-y-lg">
+<div class="space-y-xs">
+<p class="fade-in-reveal delay-1 font-label-caps text-label-caps text-tertiary tracking-widest">DESIGNER &amp; DEVELOPER</p>
+<h1 class="fade-in-reveal delay-1 font-display text-display leading-none tracking-tighter">
+                    ALEX<br/>KAIROS
+                </h1>
+</div>
+<p class="fade-in-reveal delay-2 font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+                Crafting high-fidelity digital interfaces through strict minimalism and architectural precision. Focused on technical mastery and uncompromising aesthetics.
+            </p>
+<div class="fade-in-reveal delay-3 pt-md">
+<a class="inline-flex items-center group" href="/works">
+<div class="px-xl py-md border border-outline-variant text-on-background font-label-caps text-label-caps tracking-widest transition-all duration-300 group-hover:bg-primary group-hover:text-on-primary group-hover:border-primary">
+                        VIEW WORKS
+                    </div>
+<div class="px-md py-md border-y border-r border-outline-variant transition-all duration-300 group-hover:border-primary group-hover:bg-primary group-hover:text-on-primary">
+<span class="material-symbols-outlined align-middle">arrow_forward</span>
+</div>
+</a>
+</div>
+</section>
+<!-- Scroll Indicator -->
+<div class="absolute bottom-margin left-margin flex items-center gap-md fade-in-reveal delay-3">
+<div class="w-1 px-sm h-[1px] bg-outline-variant"></div>
+<span class="font-label-caps text-label-caps text-on-surface-variant animate-pulse">SCROLL TO EXPLORE</span>
+<span class="material-symbols-outlined text-on-surface-variant text-sm animate-bounce">expand_more</span>
+</div>
+<!-- Vertical Decorative Lines (Grid feel) -->
+<div class="absolute top-0 right-1/4 h-full w-[1px] bg-outline-variant opacity-10 hidden md:block"></div>
+<div class="absolute top-0 right-2/4 h-full w-[1px] bg-outline-variant opacity-10 hidden md:block"></div>
+</main>
+<!-- Footer Section -->
+<footer class="w-full bg-surface dark:bg-surface border-t border-outline-variant dark:border-outline-variant">
+<div class="flex justify-between items-center px-margin py-lg w-full max-w-max-width mx-auto">
+<div class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-surface-variant">
+                © 2024 PORTFOLIO. ALL RIGHTS RESERVED.
+            </div>
+<div class="flex gap-lg">
+<a class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-surface-variant hover:text-tertiary transition-colors" href="#">GITHUB</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-surface-variant hover:text-tertiary transition-colors" href="#">WECHAT</a>
+</div>
+</div>
+</footer>
+<script>
+        // Subtle Mouse Interaction for Geometric Background
+        document.addEventListener('mousemove', (e) => {
+            const bg = document.querySelector('.geometric-bg');
+            if (!bg) return;
+            const x = (e.clientX / window.innerWidth) * 10;
+            const y = (e.clientY / window.innerHeight) * 10;
+            bg.style.transform = `translate(${x}px, ${y}px) scale(1.05)`;
+        });
+
+        // Initialize reveal animations on load
+        window.addEventListener('DOMContentLoaded', () => {
+            const elements = document.querySelectorAll('.fade-in-reveal');
+            elements.forEach((el) => {
+                el.classList.add('opacity-100');
+            });
+        });
+    </script>
+</body></html>

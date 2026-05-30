@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Metropolis:wght@700;800&amp;family=Hanken+Grotesk:wght@400;600&amp;family=Geist&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            background-color: #161219; /* background from config */
+            color: #e9dfeb; /* on-background from config */
+            margin: 0;
+            overflow-x: hidden;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::selection {
+            background-color: #6b21a8;
+            color: #ffffff;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#d6a9ff",
+                        "on-secondary": "#490080",
+                        "on-error-container": "#ffdad6",
+                        "error": "#ffb4ab",
+                        "on-primary-container": "#d7a8ff",
+                        "outline": "#988d9e",
+                        "on-tertiary": "#482900",
+                        "secondary-container": "#6f00be",
+                        "on-primary-fixed": "#2d0050",
+                        "tertiary": "#faba72",
+                        "on-tertiary-container": "#eeaf68",
+                        "error-container": "#93000a",
+                        "primary-fixed-dim": "#dfb7ff",
+                        "tertiary-container": "#6d4100",
+                        "surface-variant": "#38333c",
+                        "surface-container-high": "#2d2831",
+                        "surface": "#161219",
+                        "on-primary": "#4a007f",
+                        "tertiary-fixed-dim": "#faba72",
+                        "on-surface-variant": "#cfc2d4",
+                        "on-error": "#690005",
+                        "tertiary-fixed": "#ffddbb",
+                        "surface-tint": "#dfb7ff",
+                        "secondary": "#ddb7ff",
+                        "inverse-primary": "#803abd",
+                        "surface-dim": "#161219",
+                        "primary-fixed": "#f1dbff",
+                        "primary": "#dfb7ff",
+                        "primary-container": "#6b21a8",
+                        "on-secondary-fixed": "#2c0051",
+                        "inverse-surface": "#e9dfeb",
+                        "surface-container-lowest": "#110c14",
+                        "on-primary-fixed-variant": "#661aa3",
+                        "on-tertiary-fixed": "#2b1700",
+                        "surface-container-low": "#1f1a22",
+                        "secondary-fixed": "#f0dbff",
+                        "on-secondary-fixed-variant": "#6900b3",
+                        "on-tertiary-fixed-variant": "#673d00",
+                        "inverse-on-surface": "#342e37",
+                        "secondary-fixed-dim": "#ddb7ff",
+                        "on-surface": "#e9dfeb",
+                        "outline-variant": "#4c4452",
+                        "surface-container": "#231e26",
+                        "surface-bright": "#3d3740",
+                        "on-background": "#e9dfeb",
+                        "background": "#161219",
+                        "surface-container-highest": "#38333c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "xs": "4px",
+                        "max-width": "1200px",
+                        "md": "16px",
+                        "margin": "40px",
+                        "xxl": "128px",
+                        "xl": "64px",
+                        "lg": "32px",
+                        "unit": "4px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "mono-ui": ["Geist"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "headline-lg": ["Metropolis"],
+                        "headline-md": ["Metropolis"],
+                        "label-caps": ["Hanken Grotesk"],
+                        "display": ["Metropolis"],
+                        "body-md": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "mono-ui": ["13px", {"lineHeight": "1.0", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.7", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "headline-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.15em", "fontWeight": "600"}],
+                        "display": ["80px", {"lineHeight": "1.0", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                        "body-md": ["16px", {"lineHeight": "1.7", "letterSpacing": "0em", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background">
+<!-- TopNavBar Shared Component -->
+<header class="fixed top-0 left-0 w-full bg-surface dark:bg-surface border-b border-outline-variant z-50">
+<nav class="flex justify-between items-center px-margin py-md w-full max-w-max-width mx-auto">
+<div class="font-headline-md text-headline-md font-bold text-on-surface">PORTFOLIO</div>
+<div class="hidden md:flex gap-lg items-center">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Home</a>
+<a class="font-body-md text-body-md text-tertiary font-bold transition-colors duration-200" href="#">About</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Works</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Contact</a>
+</div>
+<!-- Mobile Menu Trigger -->
+<button class="md:hidden text-on-surface">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</nav>
+</header>
+<main class="mt-xxl mb-xxl px-margin max-w-max-width mx-auto">
+<!-- Hero Initials Section -->
+<section class="reveal mb-xl pt-xl">
+<div class="flex items-center gap-lg">
+<div class="w-32 h-32 bg-primary-container flex items-center justify-center border border-outline-variant">
+<span class="font-display text-display text-on-primary-container">JD</span>
+</div>
+<div>
+<h1 class="font-headline-lg text-headline-lg mb-xs">Jon Doe</h1>
+<p class="font-label-caps text-label-caps text-primary tracking-widest">PRODUCT DESIGNER &amp; ARCHITECT</p>
+</div>
+</div>
+</section>
+<!-- Main Bio Grid -->
+<section class="reveal grid grid-cols-1 md:grid-cols-12 gap-y-lg border-t border-outline-variant pt-lg">
+<!-- Left Column -->
+<div class="md:col-span-4">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-sm">01 / PERSPECTIVE</p>
+<h2 class="font-headline-md text-headline-md leading-tight">Digital craftsmanship through technical precision.</h2>
+</div>
+<!-- Right Column -->
+<div class="md:col-span-7 md:col-start-6">
+<div class="space-y-md">
+<p class="font-body-lg text-body-lg text-on-surface">
+                        I specialize in creating systems that bridge the gap between high-level conceptual strategy and functional engineering. My approach is rooted in the belief that great design is invisible—it should facilitate intent without friction, governed by mathematical harmony and editorial clarity.
+                    </p>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        With over a decade of experience navigating the intersection of human psychology and digital interfaces, I build environments that feel structural, permanent, and essential. I do not follow trends; I follow the logic of the medium.
+                    </p>
+</div>
+</div>
+</section>
+<!-- Key Facts List -->
+<section class="reveal mt-xxl">
+<div class="grid grid-cols-1 md:grid-cols-12">
+<div class="md:col-span-4">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-sm">02 / LOGISTICS</p>
+</div>
+<div class="md:col-span-8">
+<!-- Fact Item -->
+<div class="flex justify-between items-center py-md border-t border-outline-variant">
+<span class="font-label-caps text-label-caps text-on-surface-variant">LOCATION</span>
+<span class="font-body-md text-body-md">BERLIN, GERMANY</span>
+</div>
+<!-- Fact Item -->
+<div class="flex justify-between items-center py-md border-t border-outline-variant">
+<span class="font-label-caps text-label-caps text-on-surface-variant">EDUCATION</span>
+<span class="font-body-md text-body-md">MFA INTERACTION DESIGN, BAUHAUS</span>
+</div>
+<!-- Fact Item -->
+<div class="flex justify-between items-center py-md border-t border-outline-variant">
+<span class="font-label-caps text-label-caps text-on-surface-variant">CURRENT FOCUS</span>
+<span class="font-body-md text-body-md">DESIGN SYSTEMS &amp; WEBGL</span>
+</div>
+<div class="border-t border-outline-variant w-full"></div>
+</div>
+</div>
+</section>
+<!-- Skill Tags -->
+<section class="reveal mt-xxl">
+<div class="grid grid-cols-1 md:grid-cols-12">
+<div class="md:col-span-4">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-sm">03 / CAPABILITIES</p>
+</div>
+<div class="md:col-span-8 flex flex-wrap gap-x-lg gap-y-md">
+<div class="flex items-center gap-xs">
+<span class="w-1.5 h-1.5 bg-primary"></span>
+<span class="font-mono-ui text-mono-ui uppercase tracking-widest text-on-surface">Typography</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="w-1.5 h-1.5 bg-primary"></span>
+<span class="font-mono-ui text-mono-ui uppercase tracking-widest text-on-surface">Interface Design</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="w-1.5 h-1.5 bg-primary"></span>
+<span class="font-mono-ui text-mono-ui uppercase tracking-widest text-on-surface">System Architecture</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="w-1.5 h-1.5 bg-primary"></span>
+<span class="font-mono-ui text-mono-ui uppercase tracking-widest text-on-surface">React / TypeScript</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="w-1.5 h-1.5 bg-primary"></span>
+<span class="font-mono-ui text-mono-ui uppercase tracking-widest text-on-surface">User Research</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="w-1.5 h-1.5 bg-primary"></span>
+<span class="font-mono-ui text-mono-ui uppercase tracking-widest text-on-surface">3D Modeling</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Shared Component -->
+<footer class="bg-surface dark:bg-surface border-t border-outline-variant w-full">
+<div class="flex justify-between items-center px-margin py-lg w-full max-w-max-width mx-auto">
+<div class="font-label-caps text-label-caps text-on-surface-variant uppercase">© 2024 PORTFOLIO. ALL RIGHTS RESERVED.</div>
+<div class="flex gap-lg">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-tertiary transition-colors uppercase" href="#">GITHUB</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-tertiary transition-colors uppercase" href="#">WECHAT</a>
+</div>
+</div>
+</footer>
+<script>
+        // Intersection Observer for Reveal Animation
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        // Stagger effect for multiple items visible at once
+                        setTimeout(() => {
+                            entry.target.classList.add('visible');
+                        }, index * 100);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal').forEach((el) => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body></html>
